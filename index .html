@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Live Draw Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f0f0f, #1c1c1c);
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      background: black;
+      padding: 15px;
+      font-size: 22px;
+      color: gold;
+      font-weight: bold;
+    }
+
+    .container {
+      margin-top: 50px;
+    }
+
+    .card {
+      background: #1e1e1e;
+      padding: 25px;
+      border-radius: 12px;
+      display: inline-block;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    #hasil {
+      font-size: 55px;
+      margin: 20px 0;
+      color: lime;
+      letter-spacing: 5px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      background: gold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: orange;
+    }
+
+    table {
+      margin-top: 20px;
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #333;
+    }
+
+    th {
+      color: gold;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 12px;
+      color: gray;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+   LIVE DRAW DEMO
+</header>
+
+<div class="container">
+  <div class="card">
+    <p><b>Simulasi acak (bukan judi)</b></p>
+
+    <div id="hasil">----</div>
+
+    <button onclick="draw()">DRAW SEKARANG</button>
+
+    <p id="waktu"></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Waktu</th>
+          <th>Hasil</th>
+        </tr>
+      </thead>
+      <tbody id="history"></tbody>
+    </table>
+  </div>
+</div>
+
+<footer>
+  © Demo Edukasi - Random System
+</footer>
+
+<script>
+function draw() {
+  let angka = Math.floor(1000 + Math.random() * 9000);
+  let waktu = new Date().toLocaleTimeString();
+
+  document.getElementById("hasil").innerText = angka;
+  document.getElementById("waktu").innerText = "Update: " + waktu;
+
+  let row = "<tr><td>" + waktu + "</td><td>" + angka + "</td></tr>";
+  document.getElementById("history").innerHTML =
+    row + document.getElementById("history").innerHTML;
+}
+</script>
+
+</body>
+</html>
